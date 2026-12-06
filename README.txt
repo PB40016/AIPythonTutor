@@ -32,22 +32,25 @@ Installation and Setup
 
     Run the command: pip install -r requirements.txt
 
-5. Configure the OpenRouter API key
+5. Configure the OpenRouter API key.
+
+    Go to https://openrouter.ai/ and create your free API key.
+    PLEASE NOTE that it only shows your full secret API key once, so make sure to save it somewhere safe and DO NOT share it.
 
     Edit the .env file in the main project directory.
 
     Add your OpenRouter API key:
     OPENROUTER_API_KEY=your_api_key_here
 
-Replace "your_api_key_here" with the actual API key you receive.
+    Replace "your_api_key_here" with the actual API key you receive.
 
 6. Run the application
 
-Run the command: streamlit run app.py
-
-If the application does not launch on its own, open the local URL provided in the terminal, usually:
-
-http://localhost:8501
+    Run the command: streamlit run app.py
+    
+    If the application does not launch on its own, open the local URL provided in the terminal, usually:
+    
+    http://localhost:8501
 
 How to Use the Application
 
