@@ -30,6 +30,15 @@ test_cases = [
 # Tokenizer for approximate token analysis.
 encoding = tiktoken.get_encoding("cl100k_base")
 
+
+def ask_rating(label):
+    # Keep asking until the user enters a whole number from 1 to 5
+    while True:
+        value = input(f"{label} (1-5): ").strip()
+        if value in ["1", "2", "3", "4", "5"]:
+            return int(value)
+        print("Please type a whole number from 1 to 5.")
+
 results = []
 
 print("AI PYTHON TUTOR - PERFORMANCE EVALUATION")
@@ -74,11 +83,11 @@ for test in test_cases:
 
         # Asking the evaluator to rate the responses
         print("\nRATE THIS RESPONSE FROM 1 TO 5")
-        accuracy = int(input("Correctness: "))
-        clarity = int(input("Clarity: "))
-        usefulness = int(input("Educational usefulness: "))
-
+        accuracy = ask_rating("Correctness")
+        clarity = ask_rating("Clarity")
+        usefulness = ask_rating("Educational usefulness")
         results.append({
+            
             "module": module,
             "estimated_input_tokens": estimated_input,
             "estimated_output_tokens": estimated_output,
